@@ -31,7 +31,8 @@ from core.rules_engine import get_garment_recommendations
 from core.groq_enricher import get_style_advice
 from db.database import engine, Base, SessionLocal
 from db import crud
-from security import DEFAULT_ADMIN_KEY
+
+DEFAULT_ADMIN_KEY = "shop-by-shape-admin-secret-2026"
 
 # ------------------------------------------------------------------
 # 2. Page Config & Neo-Brutalist Pop-Art Styling
