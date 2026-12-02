@@ -1,9 +1,0 @@
-# Environment Variables & Secrets
-.env
-.env.local
-.env.*.local
-
-# Python Cache & Bytecode
-__pycache__/
-*.py[cod]
-*$py.class
