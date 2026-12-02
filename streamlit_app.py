@@ -46,9 +46,12 @@ st.set_page_config(
 
 NEO_CSS = """
 <style>
-/* Warm Cream Background & Typography */
+/* Warm Cream Background & Soft Pastel Glows */
 .stApp {
     background-color: #FAF8F3;
+    background-image:
+        radial-gradient(circle at 8% 18%, rgba(255, 233, 133, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 92% 85%, rgba(255, 179, 198, 0.25) 0%, transparent 34%);
     color: #111111;
 }
 
@@ -56,8 +59,110 @@ NEO_CSS = """
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 header[data-testid="stHeader"] {
-    background: rgba(250, 248, 243, 0.85);
+    background: rgba(250, 248, 243, 0.88);
     backdrop-filter: blur(8px);
+}
+
+/* Style bordered st.container(border=True) as Neo-Brutalist Card */
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]) {
+    background: #FFFFFF !important;
+    border: 2px solid #111111 !important;
+    border-radius: 26px !important;
+    box-shadow: 6px 6px 0px 0px #111111 !important;
+    padding: 24px 28px !important;
+}
+
+/* Clean inner forms inside the card (remove default Streamlit form border) */
+[data-testid="stForm"] {
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Neo-Brutalist Tabs */
+[data-baseweb="tab-list"] {
+    background: #F3F1EB !important;
+    border-radius: 999px !important;
+    padding: 5px !important;
+    border: 1.5px solid rgba(17, 17, 17, 0.14) !important;
+    gap: 6px !important;
+    justify-content: center !important;
+}
+[data-baseweb="tab"] {
+    border-radius: 999px !important;
+    padding: 8px 20px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    color: #475569 !important;
+    border: 2px solid transparent !important;
+    background: transparent !important;
+}
+[data-baseweb="tab"][aria-selected="true"] {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-weight: 900 !important;
+    border: 2px solid #111111 !important;
+    box-shadow: 2px 2px 0px 0px #111111 !important;
+}
+[data-baseweb="tab-highlight"],
+[data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* Tactile Pill Radio Buttons */
+div[role="radiogroup"] {
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+div[role="radiogroup"] > label {
+    background: #F7F5F0 !important;
+    border: 1.5px solid rgba(17, 17, 17, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    transition: all 0.15s ease !important;
+    cursor: pointer !important;
+}
+div[role="radiogroup"] > label:hover {
+    border-color: #111111 !important;
+    background: #FAF8F3 !important;
+}
+div[role="radiogroup"] > label:has(input:checked) {
+    background: #FFD83B !important;
+    border: 2px solid #111111 !important;
+    box-shadow: 3px 3px 0px 0px #111111 !important;
+}
+div[role="radiogroup"] > label p {
+    font-weight: 800 !important;
+    color: #111111 !important;
+    font-size: 13px !important;
+}
+
+/* Yellow Neo-Brutalist Progress Bar */
+[data-testid="stProgress"] > div > div {
+    background-color: #F3F1EB !important;
+    border: 1.5px solid #111111 !important;
+    border-radius: 999px !important;
+    height: 10px !important;
+}
+[data-testid="stProgress"] > div > div > div > div {
+    background-color: #FFD83B !important;
+    border-right: 1.5px solid #111111 !important;
+    border-radius: 999px !important;
+}
+
+/* Crisp Black-Bordered Inputs */
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input {
+    border: 2px solid #111111 !important;
+    border-radius: 12px !important;
+    background-color: #FAF8F3 !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+}
+[data-testid="stNumberInput"] > div > div,
+[data-testid="stTextInput"] > div > div {
+    border: none !important;
+    background: transparent !important;
 }
 
 /* Neo-Brutalist Cards */
@@ -293,6 +398,19 @@ div.stButton > button[kind="secondary"]:hover {
 </style>
 """
 st.markdown(NEO_CSS, unsafe_allow_html=True)
+
+# Decorative Pop-Art Stars (hidden on small screens)
+st.markdown(
+    """
+    <svg style="position:fixed;top:92px;left:28px;width:36px;height:36px;color:#FF4D8D;pointer-events:none;z-index:0;filter:drop-shadow(2px 2px 0 #111);" viewBox="0 0 24 24" fill="currentColor" stroke="#111111" stroke-width="1.5">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+    </svg>
+    <svg style="position:fixed;top:70px;right:36px;width:82px;height:82px;color:#FFD83B;pointer-events:none;z-index:0;opacity:0.9;" viewBox="0 0 100 100" fill="currentColor" stroke="#111111" stroke-width="4">
+        <path d="M50 5 L61 36 L95 36 L68 56 L78 89 L50 69 L22 89 L32 56 L5 36 L39 36 Z" />
+    </svg>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ------------------------------------------------------------------
 # 3. Cached Data & DB Initialization
@@ -565,142 +683,144 @@ if st.session_state.page == "home":
         unsafe_allow_html=True,
     )
 
-    _, center_col, _ = st.columns([1, 2.4, 1])
+    _, center_col, _ = st.columns([0.8, 2.6, 0.8])
     with center_col:
-        if st.session_state.step == "shape":
-            st.markdown(
-                "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'>"
-                "<span class='neo-pill-yellow'>STEP 1 OF 3</span>"
-                "<span class='neo-pill-pink'>AI BODY MATCH</span>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-            st.progress(0.33)
-
-            # Gender Selector
-            g_choice = st.radio(
-                "Select Styling Profile",
-                ["👩 Women's Styling", "👨 Men's Styling"],
-                horizontal=True,
-                index=0 if st.session_state.gender == "women" else 1,
-                label_visibility="collapsed",
-            )
-            st.session_state.gender = "men" if "Men" in g_choice else "women"
-            is_men = st.session_state.gender == "men"
-
-            tab_quiz, tab_meas = st.tabs(["Quick Assessment", "Exact Measurements"])
-
-            with tab_quiz:
-                st.markdown(f"#### {'Men\'s Silhouette Assessment' if is_men else 'Visual Body Shape Assessment'}")
-                st.caption("Answer two quick questions to determine your body shape visually.")
-
-                q1_opts = (
-                    ["Broad Athletic (V-Taper)", "Balanced / Proportionate", "Narrower than hips"]
-                    if is_men
-                    else ["Broader", "Equal", "Narrower"]
+        with st.container(border=True):
+            if st.session_state.step == "shape":
+                st.markdown(
+                    "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'>"
+                    "<span class='neo-pill-yellow'>STEP 1 OF 3</span>"
+                    "<span class='neo-pill-pink'>AI BODY MATCH</span>"
+                    "</div>",
+                    unsafe_allow_html=True,
                 )
-                q2_opts = (
-                    ["Tapered / Lean", "Straight with torso", "Fuller / Rounded"]
-                    if is_men
-                    else ["Yes, very defined", "Somewhat", "Not really"]
-                )
+                st.progress(0.33)
 
-                with st.form("quiz_form"):
-                    shoulders = st.radio(
-                        "1. How would you describe your shoulders & chest relative to your hips?" if is_men else "1. How would you describe your shoulders compared to your hips?",
-                        q1_opts,
-                        horizontal=True,
+                # Gender Selector
+                g_choice = st.radio(
+                    "Select Styling Profile",
+                    ["👩 Women's Styling", "👨 Men's Styling"],
+                    horizontal=True,
+                    index=0 if st.session_state.gender == "women" else 1,
+                    label_visibility="collapsed",
+                )
+                st.session_state.gender = "men" if "Men" in g_choice else "women"
+                is_men = st.session_state.gender == "men"
+
+                tab_quiz, tab_meas = st.tabs(["Quick Assessment", "Exact Measurements"])
+
+                with tab_quiz:
+                    st.markdown(f"#### {'Men\'s Silhouette Assessment' if is_men else 'Visual Body Shape Assessment'}")
+                    st.caption("Answer two quick questions to determine your body shape visually.")
+
+                    q1_opts = (
+                        ["Broad Athletic (V-Taper)", "Balanced / Proportionate", "Narrower than hips"]
+                        if is_men
+                        else ["Broader", "Equal", "Narrower"]
                     )
-                    waist = st.radio(
-                        "2. How would you describe your waist and midsection?" if is_men else "2. Is your waist defined?",
-                        q2_opts,
-                        horizontal=True,
+                    q2_opts = (
+                        ["Tapered / Lean", "Straight with torso", "Fuller / Rounded"]
+                        if is_men
+                        else ["Yes, very defined", "Somewhat", "Not really"]
                     )
-                    submitted = st.form_submit_button("Continue to Color Assessment →", type="primary", use_container_width=True)
-                    if submitted:
-                        st.session_state.shape_data = {
-                            "quiz_data": {
-                                "shoulders": shoulders,
-                                "waist": waist,
-                                "torso": waist if is_men else "",
+
+                    with st.form("quiz_form"):
+                        shoulders = st.radio(
+                            "1. How would you describe your shoulders & chest relative to your hips?" if is_men else "1. How would you describe your shoulders compared to your hips?",
+                            q1_opts,
+                            horizontal=True,
+                        )
+                        waist = st.radio(
+                            "2. How would you describe your waist and midsection?" if is_men else "2. Is your waist defined?",
+                            q2_opts,
+                            horizontal=True,
+                        )
+                        submitted = st.form_submit_button("Continue to Color Assessment →", type="primary", use_container_width=True)
+                        if submitted:
+                            st.session_state.shape_data = {
+                                "quiz_data": {
+                                    "shoulders": shoulders,
+                                    "waist": waist,
+                                    "torso": waist if is_men else "",
+                                }
                             }
-                        }
-                        st.session_state.step = "color"
+                            st.session_state.step = "color"
+                            st.rerun()
+
+                with tab_meas:
+                    st.markdown(f"#### {'Men\'s Tailoring Measurements' if is_men else 'Exact Measurements'}")
+                    st.caption("Enter your measurements in inches for maximum shape calculation precision.")
+                    with st.form("meas_form"):
+                        bust = st.number_input(
+                            "Chest Width (inches)" if is_men else "Bust / Chest (inches)",
+                            min_value=20.0,
+                            max_value=70.0,
+                            value=40.0 if is_men else 36.0,
+                            step=0.5,
+                        )
+                        waist_in = st.number_input(
+                            "Waist (at natural waistline, inches)" if is_men else "Waist (narrowest point, inches)",
+                            min_value=18.0,
+                            max_value=70.0,
+                            value=34.0 if is_men else 28.0,
+                            step=0.5,
+                        )
+                        hips = st.number_input(
+                            "Hips (widest point across seat, inches)" if is_men else "Hips (widest point, inches)",
+                            min_value=20.0,
+                            max_value=75.0,
+                            value=38.0,
+                            step=0.5,
+                        )
+                        submitted_m = st.form_submit_button("Continue to Color Assessment →", type="primary", use_container_width=True)
+                        if submitted_m:
+                            st.session_state.shape_data = {
+                                "measurements": {"bust": bust, "waist": waist_in, "hips": hips}
+                            }
+                            st.session_state.step = "color"
+                            st.rerun()
+
+            else:
+                # Step 2: Color Assessment
+                st.markdown(
+                    "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'>"
+                    "<span class='neo-pill-yellow'>STEP 2 OF 3</span>"
+                    "<span class='neo-pill-pink'>COLOR HARMONY</span>"
+                    "</div>",
+                    unsafe_allow_html=True,
+                )
+                st.progress(0.66)
+                st.markdown("#### Skin Tone Assessment")
+                st.caption("Determine your optimal seasonal color palette based on how your skin reacts to the sun.")
+
+                sun_opts = [
+                    "Always burns, never tans (Cool undertone)",
+                    "Burns initially, then tans (Neutral/Cool undertone)",
+                    "Tans easily, rarely burns (Warm undertone)",
+                    "Never burns, deeply pigmented (Deep/Warm undertone)",
+                ]
+                sun_reaction = st.radio(
+                    "How does your skin usually react when exposed to the sun without protection?",
+                    sun_opts,
+                )
+                c_back, c_go = st.columns([1, 2])
+                with c_back:
+                    if st.button("← Back", use_container_width=True):
+                        st.session_state.step = "shape"
+                        st.rerun()
+                with c_go:
+                    if st.button("✨ Reveal My Results", type="primary", use_container_width=True):
+                        with st.spinner("Analyzing your silhouette, undertone & catalog matches..."):
+                            generate_and_save_results(sun_reaction)
                         st.rerun()
 
-            with tab_meas:
-                st.markdown(f"#### {'Men\'s Tailoring Measurements' if is_men else 'Exact Measurements'}")
-                st.caption("Enter your measurements in inches for maximum shape calculation precision.")
-                with st.form("meas_form"):
-                    bust = st.number_input(
-                        "Chest Width (inches)" if is_men else "Bust / Chest (inches)",
-                        min_value=20.0,
-                        max_value=70.0,
-                        value=40.0 if is_men else 36.0,
-                        step=0.5,
-                    )
-                    waist_in = st.number_input(
-                        "Waist (at natural waistline, inches)" if is_men else "Waist (narrowest point, inches)",
-                        min_value=18.0,
-                        max_value=70.0,
-                        value=34.0 if is_men else 28.0,
-                        step=0.5,
-                    )
-                    hips = st.number_input(
-                        "Hips (widest point across seat, inches)" if is_men else "Hips (widest point, inches)",
-                        min_value=20.0,
-                        max_value=75.0,
-                        value=38.0,
-                        step=0.5,
-                    )
-                    submitted_m = st.form_submit_button("Continue to Color Assessment →", type="primary", use_container_width=True)
-                    if submitted_m:
-                        st.session_state.shape_data = {
-                            "measurements": {"bust": bust, "waist": waist_in, "hips": hips}
-                        }
-                        st.session_state.step = "color"
-                        st.rerun()
-
-        else:
-            # Step 2: Color Assessment
             st.markdown(
-                "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'>"
-                "<span class='neo-pill-yellow'>STEP 2 OF 3</span>"
-                "<span class='neo-pill-pink'>COLOR HARMONY</span>"
+                "<div style='text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(17,17,17,0.1);font-size:12px;color:#475569;'>"
+                "<span style='display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#FFD83B;border:1px solid #111;font-weight:900;font-size:11px;margin-right:6px;'>✓</span>"
+                "<b>Zero-PII Privacy:</b> Styling evaluations are stored 100% anonymously for dataset research without names, emails, or personal identifiers."
                 "</div>",
                 unsafe_allow_html=True,
             )
-            st.progress(0.66)
-            st.markdown("#### Skin Tone Assessment")
-            st.caption("Determine your optimal seasonal color palette based on how your skin reacts to the sun.")
-
-            sun_opts = [
-                "Always burns, never tans (Cool undertone)",
-                "Burns initially, then tans (Neutral/Cool undertone)",
-                "Tans easily, rarely burns (Warm undertone)",
-                "Never burns, deeply pigmented (Deep/Warm undertone)",
-            ]
-            sun_reaction = st.radio(
-                "How does your skin usually react when exposed to the sun without protection?",
-                sun_opts,
-            )
-            c_back, c_go = st.columns([1, 2])
-            with c_back:
-                if st.button("← Back", use_container_width=True):
-                    st.session_state.step = "shape"
-                    st.rerun()
-            with c_go:
-                if st.button("✨ Reveal My Results", type="primary", use_container_width=True):
-                    with st.spinner("Analyzing your silhouette, undertone & catalog matches..."):
-                        generate_and_save_results(sun_reaction)
-                    st.rerun()
-
-        st.markdown(
-            "<div style='text-align:center;margin-top:18px;font-size:12px;color:#475569;'>"
-            "✔ <b>Zero-PII Privacy:</b> Styling evaluations are stored 100% anonymously for dataset research without names, emails, or personal identifiers."
-            "</div>",
-            unsafe_allow_html=True,
-        )
 
     st.markdown(
         """
