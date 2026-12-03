@@ -15,9 +15,11 @@ db_file = os.path.join(data_dir, "shop_by_shape.db")
 default_db_url = f"sqlite:///{db_file}"
 
 DATABASE_URL = os.getenv("DATABASE_URL", default_db_url)
-# Render/Heroku compatibility: normalize postgres:// to postgresql:// for SQLAlchemy 2.0+
+# Render/Python 3.14 compatibility: use psycopg3 (postgresql+psycopg://)
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 # Ensure parent directory exists for any SQLite file URL
 if DATABASE_URL.startswith("sqlite:///") and DATABASE_URL != "sqlite:///:memory:":
     sqlite_path = DATABASE_URL.replace("sqlite:///", "", 1)
