@@ -49,11 +49,11 @@
 
 /* Neo-Brutalist utility helpers */
 .neo-card {
-  @apply bg-white border-2 border-black rounded-3xl shadow-[6px_6px_0px_0px_#111111];
+  @apply bg-white border-2 border-black rounded-3xl shadow-[4px_4px_0px_0px_#111111] sm:shadow-[6px_6px_0px_0px_#111111] max-w-full;
 }
 
 .neo-card-sm {
-  @apply bg-white border-2 border-black rounded-2xl shadow-[4px_4px_0px_0px_#111111];
+  @apply bg-white border-2 border-black rounded-2xl shadow-[3px_3px_0px_0px_#111111] sm:shadow-[4px_4px_0px_0px_#111111] max-w-full;
 }
 
 .neo-pill {

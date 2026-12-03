@@ -137,15 +137,15 @@ export function AIExplainerWidget({
               Shades designed to highlight your skin tone and bring out your natural glow.
             </p>
 
-            <div className="grid grid-cols-5 gap-2.5 pt-3">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5 pt-3">
               {palette.map((color, index) => (
-                <div key={index} className="flex flex-col items-center gap-1.5 group">
+                <div key={index} className="flex flex-col items-center gap-1 sm:gap-1.5 group min-w-0">
                   <div
-                    className="w-11 h-11 rounded-2xl border-2 border-black shadow-[2px_2px_0px_0px_#111111] transition-all duration-200 group-hover:scale-110 cursor-pointer"
+                    className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl border-2 border-black shadow-[2px_2px_0px_0px_#111111] transition-all duration-200 group-hover:scale-110 cursor-pointer"
                     style={{ backgroundColor: color }}
                     title={`Color: ${color}`}
                   />
-                  <span className="text-[10px] font-mono font-bold text-black uppercase">
+                  <span className="text-[9px] sm:text-[10px] font-mono font-bold text-black uppercase truncate max-w-full">
                     {color}
                   </span>
                 </div>

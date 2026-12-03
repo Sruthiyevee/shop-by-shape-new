@@ -45,9 +45,9 @@ export default function Home() {
           <span>Intelligent Styling for Women &amp; Men</span>
         </div>
 
-        <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-black leading-[1.15]">
+        <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-black leading-[1.18]">
           Discover Your{" "}
-          <span className="inline-block bg-[#FFD83B] border-2 border-black rounded-2xl px-3.5 py-0.5 shadow-[4px_4px_0px_0px_#111111] -rotate-1 mx-1 my-1">
+          <span className="inline-block bg-[#FFD83B] border-2 border-black rounded-2xl px-3 sm:px-3.5 py-0.5 shadow-[3px_3px_0px_0px_#111111] sm:shadow-[4px_4px_0px_0px_#111111] -rotate-1 mx-1 my-1">
             True Style
           </span>
           <br />
@@ -81,15 +81,15 @@ export default function Home() {
           AI Body Match
         </div>
 
-        <div className="neo-card p-6 sm:p-9 relative">
+        <div className="neo-card p-4 sm:p-9 relative">
           {/* Gender Segmented Switch */}
           {step === "shape" && (
             <div className="flex justify-center mb-6">
-              <div className="bg-white p-1 rounded-full flex items-center gap-1 border-2 border-black shadow-[2px_2px_0px_0px_#111111]">
+              <div className="bg-white p-1 rounded-full grid grid-cols-2 w-full max-w-xs sm:w-auto sm:inline-flex items-center gap-1 border-2 border-black shadow-[2px_2px_0px_0px_#111111]">
                 <button
                   type="button"
                   onClick={() => setGender("women")}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm transition-all ${
+                  className={`flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2 rounded-full text-[11px] sm:text-sm whitespace-nowrap transition-all ${
                     gender === "women"
                       ? "bg-[#FFD83B] text-black font-black border-2 border-black shadow-[1px_1px_0px_0px_#111111]"
                       : "text-slate-700 hover:text-black font-bold border-2 border-transparent"
@@ -101,7 +101,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setGender("men")}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm transition-all ${
+                  className={`flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2 rounded-full text-[11px] sm:text-sm whitespace-nowrap transition-all ${
                     gender === "men"
                       ? "bg-[#FFD83B] text-black font-black border-2 border-black shadow-[1px_1px_0px_0px_#111111]"
                       : "text-slate-700 hover:text-black font-bold border-2 border-transparent"
@@ -117,15 +117,15 @@ export default function Home() {
           {step === "shape" ? (
             <Tabs defaultValue="quiz" className="w-full">
               <div className="flex justify-center mb-7">
-                <TabsList className="grid w-full max-w-md grid-cols-2 gap-1.5 bg-[#F3F1EB] p-1.5 rounded-full border border-black/10 h-auto">
+                <TabsList className="grid w-full max-w-md grid-cols-2 gap-1 sm:gap-1.5 bg-[#F3F1EB] p-1 sm:p-1.5 rounded-full border border-black/10 h-auto">
                   <TabsTrigger
-                    className="rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_#111111] transition-all"
+                    className="rounded-full px-2.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-slate-600 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_#111111] transition-all whitespace-nowrap"
                     value="quiz"
                   >
                     Quick Assessment
                   </TabsTrigger>
                   <TabsTrigger
-                    className="rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_#111111] transition-all"
+                    className="rounded-full px-2.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-slate-600 data-[state=active]:bg-white data-[state=active]:text-black data-[state=active]:font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_#111111] transition-all whitespace-nowrap"
                     value="measurements"
                   >
                     Exact Measurements

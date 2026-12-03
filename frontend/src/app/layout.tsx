@@ -16,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} min-h-screen relative bg-[#FAF8F3] text-[#111111] overflow-x-hidden`}>
+    <html lang="en" className="scroll-smooth overflow-x-hidden">
+      <body className={`${inter.className} min-h-screen w-full relative bg-[#FAF8F3] text-[#111111] overflow-x-hidden`}>
         {/* Subtle warm pastel corner glows */}
         <div className="fixed top-10 -left-24 w-96 h-96 bg-[#FFE985]/35 rounded-full filter blur-3xl pointer-events-none z-0"></div>
         <div className="fixed bottom-0 -right-24 w-96 h-96 bg-[#FFB3C6]/25 rounded-full filter blur-3xl pointer-events-none z-0"></div>
@@ -53,9 +53,9 @@ export default function RootLayout({
           <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" />
         </svg>
 
-        <div className="relative z-10 min-h-screen flex flex-col">
+        <div className="relative z-10 min-h-screen flex flex-col overflow-x-hidden">
           <Navbar />
-          <main className="container mx-auto px-4 py-8 sm:py-10 flex-1">
+          <main className="container mx-auto px-3 sm:px-4 py-6 sm:py-10 flex-1 max-w-full overflow-x-hidden">
             {children}
           </main>
         </div>

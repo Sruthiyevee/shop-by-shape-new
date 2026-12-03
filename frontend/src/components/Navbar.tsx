@@ -26,15 +26,15 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/90 backdrop-blur-md border-b border-black/10">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <div className="container mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-2 shrink-0">
-            <span className="w-8 h-8 rounded-full bg-[#FFD83B] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_#111111]">
-              <Sparkles className="w-4 h-4 text-black fill-black" />
+          <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FFD83B] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_#111111]">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black fill-black" />
             </span>
-            <span className="text-lg sm:text-xl font-black tracking-tight text-black flex items-center gap-1">
+            <span className="text-base sm:text-xl font-black tracking-tight text-black flex items-center gap-1">
               <span>Shop</span>
-              <span className="bg-[#FFD83B] border-2 border-black rounded-lg px-2 py-0.5 text-sm sm:text-base shadow-[2px_2px_0px_0px_#111111]">
+              <span className="bg-[#FFD83B] border-2 border-black rounded-lg px-1.5 sm:px-2 py-0.5 text-xs sm:text-base shadow-[2px_2px_0px_0px_#111111]">
                 by Shape
               </span>
             </span>
@@ -66,12 +66,12 @@ export function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link
               href="/how-it-works"
-              className="md:hidden flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border-2 border-black text-xs font-bold shadow-[2px_2px_0px_0px_#111111]"
+              className="md:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border-2 border-black text-[11px] font-bold shadow-[2px_2px_0px_0px_#111111]"
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3 h-3" />
               <span>Guide</span>
             </Link>
 
@@ -79,10 +79,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsTourOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-[#FFD83B] hover:bg-[#FACC15] text-black border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:shadow-[1px_1px_0px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] transition-all"
+              className="flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black bg-[#FFD83B] hover:bg-[#FACC15] text-black border-2 border-black shadow-[2px_2px_0px_0px_#111111] hover:shadow-[1px_1px_0px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] transition-all"
               id="open-tour-button"
             >
-              <Zap className="w-3.5 h-3.5 fill-black" />
+              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-black" />
               <span>Quick Tour</span>
             </button>
 

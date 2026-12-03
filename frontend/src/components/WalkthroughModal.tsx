@@ -209,25 +209,25 @@ export function WalkthroughModal({ isOpen, onClose }: WalkthroughModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-xl bg-white border-2 border-black shadow-[8px_8px_0px_0px_#111111] rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+        className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-white border-2 border-black shadow-[5px_5px_0px_0px_#111111] sm:shadow-[8px_8px_0px_0px_#111111] rounded-3xl p-5 sm:p-8 flex flex-col justify-between my-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="walkthrough-title"
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between mb-4 border-b-2 border-black/10 pb-3">
+        <div className="flex items-center justify-between mb-4 border-b-2 border-black/10 pb-3 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-0.5 text-xs font-black rounded-full bg-[#FFD83B] border-2 border-black text-black">
+            <span className="px-3 py-0.5 text-[11px] sm:text-xs font-black rounded-full bg-[#FFD83B] border-2 border-black text-black">
               STEP {currentSlide + 1} OF {slides.length}
             </span>
-            <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Interactive Guide</span>
+            <span className="hidden xs:inline text-xs text-slate-500 font-bold uppercase tracking-wider">Interactive Guide</span>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-white border-2 border-black hover:bg-[#FAF8F3] text-black flex items-center justify-center shadow-[2px_2px_0px_0px_#111111] transition-colors"
+            className="w-8 h-8 rounded-full bg-white border-2 border-black hover:bg-[#FAF8F3] text-black flex items-center justify-center shadow-[2px_2px_0px_0px_#111111] transition-colors shrink-0"
             aria-label="Close walkthrough"
           >
             <X className="w-4 h-4" />
@@ -235,7 +235,7 @@ export function WalkthroughModal({ isOpen, onClose }: WalkthroughModalProps) {
         </div>
 
         {/* Slide Body */}
-        <div className="space-y-4 py-2 min-h-[300px]">
+        <div className="space-y-4 py-1 sm:py-2 sm:min-h-[300px]">
           <div className="flex items-center gap-3">
             <div className={`w-12 h-12 rounded-2xl ${slides[currentSlide].badgeColor} border-2 border-black flex items-center justify-center shrink-0 shadow-[3px_3px_0px_0px_#111111]`}>
               {slides[currentSlide].icon}
