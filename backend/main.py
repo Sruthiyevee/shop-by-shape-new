@@ -13,35 +13,15 @@ from sqlalchemy.orm import Session
 from typing import Any, Optional, Dict, List, Union
 from pydantic import BaseModel
 
-try:
-    from schemas import UserProfileRequest, ProfileResponse, BodyShapeResult, SkinToneResult, RecommendationItem
-except ImportError:
-    from backend.schemas import UserProfileRequest, ProfileResponse, BodyShapeResult, SkinToneResult, RecommendationItem
-
-try:
-    from core.catalog import load_catalog, filter_catalog
-except ImportError:
-    from backend.core.catalog import load_catalog, filter_catalog
-
-try:
-    from core.shape_calculator import calculate_body_shape, get_shape_description
-    from core.skin_tone_classifier import classify_skin_tone, get_skin_tone_description
-    from core.rules_engine import get_garment_recommendations
-    from core.groq_enricher import get_style_advice
-except ImportError:
-    from backend.core.shape_calculator import calculate_body_shape, get_shape_description
-    from backend.core.skin_tone_classifier import classify_skin_tone, get_skin_tone_description
-    from backend.core.rules_engine import get_garment_recommendations
-    from backend.core.groq_enricher import get_style_advice
-
-try:
-    from db.database import engine, Base, get_db
-    from db import crud
-    from security import verify_admin_key
-except ImportError:
-    from backend.db.database import engine, Base, get_db
-    from backend.db import crud
-    from backend.security import verify_admin_key
+from schemas import UserProfileRequest, ProfileResponse, BodyShapeResult, SkinToneResult, RecommendationItem
+from core.catalog import load_catalog, filter_catalog
+from core.shape_calculator import calculate_body_shape, get_shape_description
+from core.skin_tone_classifier import classify_skin_tone, get_skin_tone_description
+from core.rules_engine import get_garment_recommendations
+from core.groq_enricher import get_style_advice
+from db.database import engine, Base, get_db
+from db import crud
+from security import verify_admin_key
 
 
 CATALOG_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "mock_catalog_cleaned.csv")
